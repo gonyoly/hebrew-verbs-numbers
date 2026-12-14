@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Hebrew reader</title>
+<meta property="og:title" content="Hebrew reader">
+<meta property="og:description" content="22 Hebrew texts with word hints, questions and a dictionary.">
+<meta property="og:url" content="https://gonyoly.github.io/hebrew-verbs-numbers/korim/">
 <link rel="canonical" href="https://gonyoly.github.io/hebrew-verbs-numbers/korim/"><meta name="theme-color" content="#15303f">
 <style>
 /*  Noto Sans Hebrew. Copyright 2010, 2012–2020 Google Inc.; 2015–2020 Google LLC. SIL Open Font License v1.1
@@ -662,8 +665,11 @@ try{
    }else state.selected=last.selected
  }
 }catch{}
+// The English share link opens in English without changing the reader's stored language.
+let priorLanguage=location.search==='?lang=en'?pref.lang:null;
+if(priorLanguage)pref.lang='en';
 function remember(){
- try{localStorage.setItem(storageKey,JSON.stringify({bookmarksSet:true,selected:state.selected,active:state.active,pref}))}catch{}
+ try{localStorage.setItem(storageKey,JSON.stringify({bookmarksSet:true,selected:state.selected,active:state.active,pref:priorLanguage?{...pref,lang:priorLanguage}:pref}))}catch{}
 }
 
 all('[data-i]').forEach(e=>e.replaceWith(icon(e.dataset.i)));
@@ -1210,7 +1216,12 @@ function localize(){
  options('dSort',['hebrew','translation','frequent','rare','order']);
  help();meta();settings();drawList();all('#gallery button').forEach((b,i)=>b.setAttribute('aria-label',tr('zoom')+' '+(i+1)));
 }
-$('langTop').onchange=()=>{hideWord();hideMenus();$('notice').hidden=true;pref.lang=$('langTop').value;localize();remember()};
+$('langTop').onchange=()=>{
+ if(priorLanguage){
+  priorLanguage=null;
+  try{history.replaceState(history.state,'',location.pathname+location.hash)}catch{}
+ }
+ hideWord();hideMenus();$('notice').hidden=true;pref.lang=$('langTop').value;localize();remember()};
 function render(){
  hideWord();meta();
  const t=current();$('story').before($('gallery'));$('story').replaceChildren();$('qs').replaceChildren();
