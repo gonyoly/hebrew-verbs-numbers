@@ -985,7 +985,7 @@ function hint(s,pin=false){
  }
 
  p.style.fontSize=style.fontSize;p.style.fontWeight='400';p.style.fontFamily=style.fontFamily;p.style.minWidth=r.width+3+'px';p.style.height=Math.min(parseFloat(style.lineHeight)||r.height,parseFloat(style.fontSize)*1.52)+'px';
- p.replaceChildren(pointed(v));p.hidden=false;
+ p.replaceChildren(v.includes(' ')?pointedNode(v):pointed(v));p.hidden=false;
  if(p.offsetWidth>r.width+10){
   if(/^[0-9]/.test(u.raw))p.textContent=u.raw;
   else if(v.includes('/'))p.replaceChildren(pointed(u.raw==='את/ה'?'אַתְּ/ה':'חוֹשֵׁב/ת'));
